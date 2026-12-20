@@ -105,6 +105,8 @@ public class MedalsCMD implements CommandExecutor, TabCompleter {
                 "<blue><b>Komendy:</b></blue>"));
 
         player.sendMessage(MiniMessage.miniMessage().deserialize(
+                "\u2003/medale <gray>- Otwiera GUI kolekcji twoich medali"));
+        player.sendMessage(MiniMessage.miniMessage().deserialize(
                 "\u2003/medale lista <gray>- Wyświetla listę wszystkich medali"));
         player.sendMessage(MiniMessage.miniMessage().deserialize(
                 "\u2003/medale zobacz {gracz} <gray>- Wyświetla listę medali zdobytych przez gracza {gracz}"));
