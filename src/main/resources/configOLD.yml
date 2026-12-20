@@ -1,0 +1,66 @@
+#MySQL
+database:
+  hostname: 127.0.0.1
+  port: 3306
+  database-name: ''
+  user-name: 'root'
+  user-password: ''
+  use-ssl: true
+  connection-pool-size: 3
+
+#GUI
+unequipLore:
+  - ""
+  - "<red>Kliknij PPM aby zdjąć ten medal"
+your_medals_gui:
+  infoName: "<gray>ℹ <#FFD27F>Informacje"
+  infoLore:
+    - "   <white>Medale są nadawane za różne"
+    - "   <white>wyzwania, eventy serwerowe oraz"
+    - "   <white>zakupy w itemshopie!"
+    - ""
+
+#Medale
+#Placeholders:
+#   {acquire_date} - Date of acquire
+medals:
+  #Nie używaj 'none'
+  beta_tester:
+    #GUI
+    name: "<red>⚔"
+    description:
+      - "<gold>Medal otrzymywany za"
+      - "<gold>bycie <blue>beta testerem."
+      - ""
+      - "<gray>Zdobyty: {acquire_date}"
+
+    permission: "kalimedals.medals.beta_tester"
+    #Miejsce w GUI
+    #Najwyższy order = lewy górny slot w GUI
+    order: 1
+    texture: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZTljZGI5YWYzOGNmNDFkYWE1M2JjOGNkYTc2NjVjNTA5NjMyZDE0ZTY3OGYwZjE5ZjI2M2Y0NmU1NDFkOGEzMCJ9fX0="
+
+    #Placeholder
+    hover:
+      - "<gold><b>Ten gracz był"
+      - "z nami podczas fazy"
+      - "<blue>beta testów>"
+      - ""
+      - "<gray>Zdobyty: {acquire_date}"
+    symbol: "<red>⚔"
+
+  sigma:
+    name: "<gold>🗿️"
+    description:
+      - "<gold>Medal otrzymywany za"
+      - "<gold>bycie <blue>sigmą."
+
+    permission: "kalimedals.medals.sigma"
+    order: 2
+    texture: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZTljZGI5YWYzOGNmNDFkYWE1M2JjOGNkYTc2NjVjNTA5NjMyZDE0ZTY3OGYwZjE5ZjI2M2Y0NmU1NDFkOGEzMCJ9fX0="
+
+    hover:
+      - "<gold><b>Ten gracz"
+      - "zdecydowanie jest"
+      - "sigmą"
+    symbol: "<red>🗿️"

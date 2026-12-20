@@ -1,0 +1,137 @@
+#MySQL
+database:
+  hostname: 127.0.0.1
+  port: 3306
+  database-name: ''
+  user-name: 'root'
+  user-password: ''
+  use-ssl: true
+  connection-pool-size: 3
+
+#Placeholders:
+#   {acquire_date} - Data zdobycia danego medalu
+#   {global_count} - Ilość graczy którzy zdobyli dany medal
+
+#GUI
+GUI:
+  #/medale
+  medals-equip:
+    title: "Twoje medale"
+    info-sign:
+      display-name: "<gray>ℹ <#FFD27F>Informacje"
+      lore:
+        - "   <white>Medale są nadawane za różne"
+        - "   <white>wyzwania, eventy serwerowe oraz"
+        - "   <white>zakupy w itemshopie!"
+        - ""
+
+    #Lore który dodaje się do istniejącego loru kiedy gracz może założyć dany medal
+    equip-lore:
+      - ""
+      - "<green>Kliknij LPM aby załozyc ten medal"
+          
+    #Lore który dodaje się do istniejącego loru kiedy gracz ma założony dany medal
+    unequip-lore:
+      - ""
+      - "<red>Kliknij PPM aby zdjąć ten medal"
+
+    equip-cooldown: 2
+
+  #/medale lista
+  medals-list:
+    title: "Lista medali"
+    info-sign:
+      display-name: "<gray>ℹ <#FFD27F>Informacje"
+      lore:
+        - "   <white>Medale są nadawane za różne"
+        - "   <white>wyzwania, eventy serwerowe oraz"
+        - "   <white>zakupy w itemshopie!"
+        - ""
+    #Lore który dodaje się do istniejącego loru kiedy gracz posiada dany medal
+    has-lore:
+      - ""
+      - "<green>Posiadasz ten medal."
+      - "<green>Zdobyłeś go: <gray>{acquire_date}"
+
+  #Dodatkowy placeholder {target_name} - display name gracza którego są wyświetlane medale
+  medals-preview:
+    title: "Medale gracza {target_name}"
+    info-sign:
+      display-name: "<gray>ℹ <#FFD27F>Informacje"
+      lore:
+        - "   <white>Zobaczysz tu medale"
+        - "   <white>gracza {target_name}"
+        - ""
+
+
+#Medale
+medals:
+  #Nie używaj 'none'
+  beta_tester:
+    #GUI
+    #-meq = medals-equip
+    #-ml = medals-list
+    #-mp = medals-preview
+    name-meq: "<red>⚔"
+    lore-meq:
+      - "<gold>Medal otrzymywany za"
+      - "<gold>bycie <blue>beta testerem."
+      - ""
+      - "<gray>Zdobyty: {acquire_date}"
+
+    name-ml: "<red>⚔"
+    lore-ml:
+      - "<gold>Medal otrzymywany za"
+      - "<gold>bycie <blue>beta testerem."
+      - "<gray>Ten medal posiada: {global_count}"
+
+    name-mp: "<red>⚔"
+    lore-mp:
+      - "<gold>Medal otrzymywany za"
+      - "<gold>bycie <blue>beta testerem."
+      - ""
+      - "<gray>Ten gracz zdobył go {acquire_date}"
+
+    permission: "kalimedals.medals.beta_tester"
+    #Miejsce w GUI
+    #Najwyższy order = lewy górny slot w GUI
+    order: 1
+    texture: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZTljZGI5YWYzOGNmNDFkYWE1M2JjOGNkYTc2NjVjNTA5NjMyZDE0ZTY3OGYwZjE5ZjI2M2Y0NmU1NDFkOGEzMCJ9fX0="
+
+    #Placeholder
+    hover:
+      - "<gold><b>Ten gracz był"
+      - "z nami podczas fazy"
+      - "<blue>beta testów>"
+      - ""
+      - "<gray>Zdobyty: {acquire_date}"
+    symbol: "<red>⚔"
+
+    #Visuals
+    action-bar: "<gold>Otrzymywany za bycie <blue>beta testerem"
+
+  sigma:
+    name-meq: "<gold>🗿️"
+    lore-meq:
+      - "<gold>Medal otrzymywany za"
+      - "<gold>bycie <blue>sigmą."
+      - ""
+      - "<gray>Zdobyty: {acquire_date}"
+
+    name-ml: "<gold>🗿️"
+    lore-ml:
+      - "<gold>Medal otrzymywany za"
+      - "<gold>bycie <blue>sigmą."
+      - "<gray>Ten medal posiada: {global_count}"
+
+    permission: "kalimedals.medals.sigma"
+    order: 2
+    texture: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZTljZGI5YWYzOGNmNDFkYWE1M2JjOGNkYTc2NjVjNTA5NjMyZDE0ZTY3OGYwZjE5ZjI2M2Y0NmU1NDFkOGEzMCJ9fX0="
+
+    hover:
+      - "<gold><b>Ten gracz"
+      - "zdecydowanie jest"
+      - "sigmą"
+    symbol: "<red>🗿️"
+
+    action-bar: "<gold>Otrzymywany za bycie <blue>sigmą"

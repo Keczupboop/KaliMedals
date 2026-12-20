@@ -1,0 +1,30 @@
+name: KaliMedals
+version: '2.0.3'
+
+main: net.kali.kaliMedals.KaliMedals
+api-version: '26.3'
+load: POSTWORLD
+
+description: "Plugin for medals"
+
+authors: [ Kali_Jesc ]
+
+depend:
+  - LuckPerms
+
+softdepend:
+  - PlaceholderAPI
+
+commands:
+  medals:
+    usage: medals
+    aliases:
+      - medale
+    permission-message: "&cNie posiadasz permisji do tej komendy."
+    permission: kalimedals.use
+
+permissions:
+  kalimedals.adm:
+    default: op
+  kalimedals.use:
+    default: true
