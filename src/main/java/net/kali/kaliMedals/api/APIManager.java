@@ -1,5 +1,6 @@
 package net.kali.kaliMedals.api;
 
+import net.kali.kaliMedals.CMD.MedalsCMD;
 import net.kali.kaliMedals.KaliMedals;
 import net.kali.kaliMedals.Medals.Medal;
 import net.kali.kaliMedals.Medals.MedalsManager;
@@ -9,6 +10,7 @@ import org.bukkit.entity.Player;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
+import java.util.concurrent.CompletableFuture;
 
 public class APIManager implements KaliMedalsAPI {
     private KaliMedals plugin;
@@ -20,7 +22,12 @@ public class APIManager implements KaliMedalsAPI {
     }
 
     @Override
-    public void addMedal(OfflinePlayer player, Medal medal) {
+    public void addMedal(OfflinePlayer player, Medal medal, boolean visual) {
+        if (player.isOnline())
+            if (visual)
+                MedalsCMD.visual(player.getPlayer(), medal);
+
+
         medalsManager.addMedal(player, medal);
     }
 
@@ -35,7 +42,7 @@ public class APIManager implements KaliMedalsAPI {
     }
 
     @Override
-    public List<UUID> getPlayersWithMedal(String medalID) {
+    public CompletableFuture<List<UUID>> getPlayersWithMedal(String medalID) {
         return plugin.getDatabaseManager().getPlayersWithMedal(medalID);
     }
 }

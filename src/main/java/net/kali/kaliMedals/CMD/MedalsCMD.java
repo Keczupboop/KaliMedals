@@ -228,7 +228,7 @@ public class MedalsCMD implements CommandExecutor, TabCompleter {
         return true;
     }
 
-    private void visual(Player player, Medal medal) {
+    public static void visual(Player player, Medal medal) {
 
         //Broadcast
         Bukkit.getServer().broadcast(Component.empty()); //First empty line

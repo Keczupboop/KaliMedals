@@ -210,22 +210,28 @@ public class DatabaseManager {
         });
     }
 
-    public List<UUID> getPlayersWithMedal(String medal) {
+    public CompletableFuture<List<UUID>> getPlayersWithMedal(String medal) {
         List<UUID> uuids = new ArrayList<>();
 
-        queryAsync(
-                "SELECT uuid FROM kalimedals_dates WHERE medal = ?",
-                rs -> {
-                    try {
-                        uuids.add(UUID.fromString(rs.getString("uuid")));
-                    } catch (Exception e) {
-                        e.printStackTrace();
-                    }
-                },
-                medal
-        );
+        return CompletableFuture.runAsync(() -> {
+            try (Connection conn = getConnection();
+                 PreparedStatement ps = conn.prepareStatement("SELECT uuid FROM kalimedals_dates WHERE medal = ?")) {
 
-        return uuids;
+                setParams(ps, medal);
+
+                try (ResultSet rs = ps.executeQuery()) {
+                    while (rs.next()) {
+                        try {
+                            uuids.add(UUID.fromString(rs.getString("uuid")));
+                        } catch (Exception e) {
+                            e.printStackTrace();
+                        }
+                    }
+                }
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        }).thenApply(ignored -> uuids);
     }
 
     //=======================//
