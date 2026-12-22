@@ -1,0 +1,25 @@
+prefix: "<white>ꐠ <#A0A0A0>» "
+
+#Użyj "" (pusty String) żeby wyłączyć daną wiadomość
+messages:
+  no-permission: "{prefix}<red>Nie posiadasz permisji do tej komendy."
+  player-only: "{prefix}<red>Komenda tylko dla graczy."
+  wrong-usage: "{prefix}<red>Źle użyta komenda. Zobacz listę komend: /medale help"
+
+  equip-cooldown: "{prefix}<red>Poczekaj jeszcze {cooldown} sekund."
+  unequipped-medal: "{prefix}<white>Zdjęto medal {medal}<white>!"
+  dont-have-medal-perm: "{prefix}<red>Nie posiadasz dostępu do tego medalu!" #Teoretyczna sytuacja, raczej nigdy się nie wydarzy
+  max-2-medals: "{prefix}<red>Możesz założyć maksymalnie 2 medale na raz."
+  already-equipped: "{prefix}<red>Ten medal jest już założony."
+  equipped-medal: "{prefix}<white>Założono medal {medal}<white>!"
+  #Unequipp all (reset)
+  non-equipped: "{prefix}<red>Nie masz założonych żadnych medali."
+  unequipped-all: "{prefix}<white>Zdjęto wszystkie założone medale."
+
+  plugin-reloaded: "<gold>KaliMedals <#A0A0A0>» <green>Przeładowano plugin"
+  player-not-found: "<gold>KaliMedals <#A0A0A0>» <red>Nie znaleziono gracza <yellow>{player_name}"
+  medal-added: "<gold>KaliMedals <#A0A0A0>» <green>Dodano medal <yellow>{medal} <green>graczowi <yellow>{player_name}"
+  medal-removed: "<gold>KaliMedals <#A0A0A0>» <green>Usunięto medal <yellow>{medal} <green>graczowi <yellow>{player_name}"
+  already-have-medal: "<gold>KaliMedals <#A0A0A0>» <red>Ten gracz posiada już medal <yellow>{medal} <red>(permisję)"
+  dont-have-medal: "<gold>KaliMedals <#A0A0A0>» <red>Gracz <yellow>{player_name} <red>nie posiada medalu <yellow>{medal}"
+  medal-not-exist: "<gold>KaliMedals <#A0A0A0>» <red>Medal <yellow>{medal} <red>nie istnieje!"

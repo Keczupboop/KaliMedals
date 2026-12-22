@@ -1,5 +1,6 @@
 package net.kali.kaliMedals.CMD;
 
+import net.kali.kaliMedals.Configs.MessageManager;
 import net.kali.kaliMedals.KaliMedals;
 import net.kali.kaliMedals.Medals.Medal;
 import net.kali.kaliMedals.PermissionManager;
@@ -25,9 +26,11 @@ import java.util.UUID;
 
 public class MedalsCMD implements CommandExecutor, TabCompleter {
     private final KaliMedals plugin;
+    private MessageManager messageManager;
 
     public MedalsCMD(KaliMedals plugin) {
         this.plugin = plugin;
+        this.messageManager = plugin.getMessageManager();
     }
 
     @Override
@@ -37,12 +40,12 @@ public class MedalsCMD implements CommandExecutor, TabCompleter {
                 return true;
             }
 
-            sender.sendMessage(MiniMessage.miniMessage().deserialize("<white>ꐠ <#A0A0A0>» <red>Debilu to dla graczy."));
+            messageManager.send(sender, "player-only", null);
             return true;
         }
 
         if (!player.hasPermission("kalimedals.use")) {
-            player.sendMessage(MiniMessage.miniMessage().deserialize("<white>ꐠ <#A0A0A0>» <red>Nie posiadasz permisji do tej komendy."));
+            messageManager.send(sender, "no-permission", null);
             return true;
         }
 
@@ -52,16 +55,6 @@ public class MedalsCMD implements CommandExecutor, TabCompleter {
         }
 
         String arg1 = args[0];
-
-        //TEST CMD
-        if (arg1.equalsIgnoreCase("test")) {
-            Map<String, Integer> medalsCount = plugin.getMedalsManager().getMedalsCount();
-
-            for (Map.Entry<String, Integer> entry : medalsCount.entrySet()) {
-                player.sendMessage(MiniMessage.miniMessage().deserialize("<yellow>" + entry.getKey() + "<green>: " + entry.getValue()));
-            }
-            return true;
-        }
 
         if (arg1.equalsIgnoreCase("help")) {
             help(player);
@@ -88,7 +81,9 @@ public class MedalsCMD implements CommandExecutor, TabCompleter {
             OfflinePlayer target = Bukkit.getOfflinePlayer(arg2);
 
             if (!target.hasPlayedBefore()) {
-                player.sendMessage(MiniMessage.miniMessage().deserialize("<white>ꐠ <#A0A0A0>» <red>Gracz " + arg2 + " nigdy nie wszedł na serwer."));
+                messageManager.send(sender, "player-not-found", Map.of(
+                        "player_name", arg2
+                ));
                 return true;
             }
 
@@ -125,7 +120,7 @@ public class MedalsCMD implements CommandExecutor, TabCompleter {
     }
 
     private void wrongUsage(CommandSender sender) {
-        sender.sendMessage(MiniMessage.miniMessage().deserialize("<red>Źle użyta komenda. Zobacz listę komend: /medale help"));
+        messageManager.send(sender, "wrong-usage", null);
     }
 
     private boolean nonPlayerCommand(CommandSender sender, String[] args) {
@@ -150,13 +145,13 @@ public class MedalsCMD implements CommandExecutor, TabCompleter {
         String arg2 = args[1];
 
         if (!sender.hasPermission("kalimedals.adm")) {
-            sender.sendMessage(MiniMessage.miniMessage().deserialize("<white>ꐠ <#A0A0A0>» <red>Nie posiadasz permisji do tej komendy."));
+            messageManager.send(sender, "no-permission", null);
             return true;
         }
 
         if (arg2.equalsIgnoreCase("reload")) {
             plugin.reload();
-            sender.sendMessage(MiniMessage.miniMessage().deserialize("<green>Przeładowano plugin."));
+            messageManager.send(sender, "plugin-reloaded", null);
             return true;
         }
 
@@ -176,21 +171,28 @@ public class MedalsCMD implements CommandExecutor, TabCompleter {
             if (medal != null) {
                 PermissionManager.getUser(targetUUID).thenAccept(user -> {
                     if (!user.getCachedData().getPermissionData().checkPermission(medal.permission).asBoolean()) {
-                        sender.sendMessage(MiniMessage.miniMessage().deserialize("<green>Dodano medal <yellow>" + arg4 + " <green>graczowi <yellow>" + arg3 + "<green>!"));
+                        messageManager.send(sender, "medal-added", Map.of(
+                                "player_name", arg3,
+                                "medal", arg4
+                        ));
 
                         if (target.isOnline()) {
                             visual(target.getPlayer(), medal);
                         }
                     }
                     else {
-                        sender.sendMessage(MiniMessage.miniMessage().deserialize("<red>Ten gracz posiada już ten medal (permisję)"));
+                        messageManager.send(sender, "already-have-medal", Map.of(
+                                "medal", arg4
+                        ));
                     }
                 });
                 plugin.getMedalsManager().addMedal(target, medal);
                 return true;
             }
 
-            sender.sendMessage(MiniMessage.miniMessage().deserialize("<red>Medal <yellow>" + arg4 + " <red>nie istnieje!"));
+            messageManager.send(sender, "medal-not-exist", Map.of(
+                    "medal", arg4
+            ));
             return true;
         }
         else if (arg2.equalsIgnoreCase("remove")) {
@@ -209,10 +211,16 @@ public class MedalsCMD implements CommandExecutor, TabCompleter {
             if (medal != null) {
                 PermissionManager.getUser(targetUUID).thenAccept(user -> {
                     if (user.getCachedData().getPermissionData().checkPermission(medal.permission).asBoolean()) {
-                        sender.sendMessage(MiniMessage.miniMessage().deserialize("<green>Usunięto medal <yellow>" + medal.id + " <green>graczowi " + target.getName()));
+                        messageManager.send(sender, "medal-removed", Map.of(
+                                "player_name", arg3,
+                                "medal", arg4
+                        ));
                     }
                     else {
-                        sender.sendMessage(MiniMessage.miniMessage().deserialize("<red>Ten gracz nie posiada tego medalu (permisji)"));
+                        messageManager.send(sender, "dont-have-medal", Map.of(
+                                "player_name", arg3,
+                                "medal", arg4
+                        ));
                     }
                 });
 
@@ -220,7 +228,9 @@ public class MedalsCMD implements CommandExecutor, TabCompleter {
                 return true;
             }
 
-            sender.sendMessage(MiniMessage.miniMessage().deserialize("<red>Medal <yellow>" + arg4 + " <red>nie istnieje!"));
+            messageManager.send(sender, "medal-not-exist", Map.of(
+                    "medal", arg4
+            ));
             return true;
         }
 

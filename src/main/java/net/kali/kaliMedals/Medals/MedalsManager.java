@@ -1,5 +1,6 @@
 package net.kali.kaliMedals.Medals;
 
+import net.kali.kaliMedals.Configs.MessageManager;
 import net.kali.kaliMedals.Database.PlayerData;
 import net.kali.kaliMedals.KaliMedals;
 import net.kali.kaliMedals.PermissionManager;
@@ -18,6 +19,7 @@ import java.util.concurrent.atomic.AtomicReference;
 public class MedalsManager {
     private final KaliMedals plugin;
     private PermissionManager permissionManager;
+    private MessageManager messageManager;
 
     //UUID -> PlayerData
     private Map<UUID, PlayerData> equippedMedals = new HashMap<>();
@@ -34,6 +36,7 @@ public class MedalsManager {
     public MedalsManager(KaliMedals plugin) {
         this.plugin = plugin;
         this.permissionManager = plugin.getPermissionManager();
+        this.messageManager = plugin.getMessageManager();
     }
 
     public void reload() {
@@ -91,7 +94,7 @@ public class MedalsManager {
 
     public void tryEquipMedal(Player player, Medal medal, int cooldown) {
         if (!player.hasPermission(medal.permission)) {
-            player.sendMessage(MiniMessage.miniMessage().deserialize("<white>ꐠ <#A0A0A0>» <red>Nie posiadasz dostępu do tego medalu."));
+            messageManager.send(player, "dont-have-medal-perm", null);
             return;
         }
 
@@ -100,8 +103,9 @@ public class MedalsManager {
         if (hasCooldown(uuid)) {
             String remaining = String.format(Locale.US, "%.1f", getRemainingCooldown(uuid));
 
-            player.sendMessage(MiniMessage.miniMessage().deserialize("<white>ꐠ <#A0A0A0>» <red>Poczekaj jeszcze " + remaining + " sekund."));
-
+            messageManager.send(player, "equip-cooldown", Map.of(
+                    "cooldown", remaining
+            ));
             return;
         }
 
@@ -112,12 +116,12 @@ public class MedalsManager {
         if (eqMedals == null) eqMedals = new PlayerData("none", "none");
 
         if (!eqMedals.id1.equals("none") && !eqMedals.id2.equals("none")) {
-            player.sendMessage(MiniMessage.miniMessage().deserialize("<white>ꐠ <#A0A0A0>» <red>Możesz maksymalnie założyć 2 medale na raz."));
+            messageManager.send(player, "max-2-medals", null);
             return;
         }
 
         if (eqMedals.id1.equals(id) || eqMedals.id2.equals(id)) {
-            player.sendMessage(MiniMessage.miniMessage().deserialize("<white>ꐠ <#A0A0A0>» <red>Masz już założony ten medal."));
+            messageManager.send(player, "already-equipped", null);
             return;
         }
 
@@ -131,7 +135,9 @@ public class MedalsManager {
         equippedMedals.put(uuid, eqMedals);
         plugin.getDatabaseManager().save(uuid);
 
-        player.sendMessage(MiniMessage.miniMessage().deserialize("<white>ꐠ <#A0A0A0>» <white>Założono medal " + MiniMessage.miniMessage().serialize(medal.nameMEQ) +  "<white>!"));
+        messageManager.send(player, "equipped-medal", Map.of(
+                "medal", MiniMessage.miniMessage().serialize(medal.nameMEQ)
+        ));
         setCooldown(uuid, cooldown);
     }
 
@@ -140,13 +146,13 @@ public class MedalsManager {
         PlayerData data = equippedMedals.get(uuid);
 
         if (data != null && data.id1.equals("none") && data.id2.equals("none")) {
-            player.sendMessage(MiniMessage.miniMessage().deserialize("<white>ꐠ <#A0A0A0>» <red>Nie masz założonych żadnych medali."));
+            messageManager.send(player, "non-equipped", null);
         }
         else {
             equippedMedals.put(player.getUniqueId(), new PlayerData("none", "none"));
             plugin.getDatabaseManager().save(player.getUniqueId());
 
-            player.sendMessage(MiniMessage.miniMessage().deserialize("<white>ꐠ <#A0A0A0>» <white>Zresetowano wszystkie założone medale."));
+            messageManager.send(player, "unequipped-all", null);
         }
     }
 

@@ -3,6 +3,7 @@ package net.kali.kaliMedals.GUIs;
 import com.destroystokyo.paper.profile.PlayerProfile;
 import me.clip.placeholderapi.PlaceholderAPI;
 import net.kali.kaliMedals.Configs.Data.*;
+import net.kali.kaliMedals.Configs.MessageManager;
 import net.kali.kaliMedals.Database.PlayerData;
 import net.kali.kaliMedals.KaliMedals;
 import net.kali.kaliMedals.Medals.Medal;
@@ -39,6 +40,7 @@ public class GuiManager {
     private MedalsListGui medalsListGui;
     private MedalsPreviewGui medalsPreviewGui;
     private PermissionManager permissionManager;
+    private MessageManager messageManager;
 
     private ItemStack nextPage;
     private ItemStack prevPage;
@@ -47,6 +49,7 @@ public class GuiManager {
         this.plugin = plugin;
         this.formatter = plugin.getFormatter();
         this.permissionManager = plugin.getPermissionManager();
+        this.messageManager = plugin.getMessageManager();
     }
 
     public void reload() {
@@ -140,7 +143,9 @@ public class GuiManager {
 
                     PPMactions.put(actualSlot, p -> {
                         if (plugin.getMedalsManager().unequipMedal(p, medal)) {
-                            player.sendMessage(MiniMessage.miniMessage().deserialize("<white>ꐠ <#A0A0A0>» <white>Zdjęto medal " + MiniMessage.miniMessage().serialize(medal.nameMEQ) +  "<white>!"));
+                            messageManager.send(p, "unequipped-medal", Map.of(
+                                    "medal", MiniMessage.miniMessage().serialize(medal.nameMEQ)
+                            ));
                         }
                         openMedalsGUI(p);
                     });

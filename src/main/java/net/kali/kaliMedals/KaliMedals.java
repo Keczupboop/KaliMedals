@@ -2,6 +2,7 @@ package net.kali.kaliMedals;
 
 import net.kali.kaliMedals.CMD.MedalsCMD;
 import net.kali.kaliMedals.Configs.ConfigManager;
+import net.kali.kaliMedals.Configs.MessageManager;
 import net.kali.kaliMedals.Database.DatabaseManager;
 import net.kali.kaliMedals.GUIs.GuiHolder;
 import net.kali.kaliMedals.GUIs.GuiManager;
@@ -21,6 +22,7 @@ import java.util.*;
 
 public final class KaliMedals extends JavaPlugin {
     private ConfigManager configManager;
+    private MessageManager messageManager;
     private GuiManager guiManager;
     private PermissionManager permissionManager;
     private MedalsManager medalsManager;
@@ -39,6 +41,7 @@ public final class KaliMedals extends JavaPlugin {
     @Override
     public void onEnable() {
         configManager = new ConfigManager(this);
+        messageManager = new MessageManager(this);
         formatter = new Formatter(this);
         permissionManager = new PermissionManager(this);
         guiManager = new GuiManager(this);
@@ -77,6 +80,7 @@ public final class KaliMedals extends JavaPlugin {
     public void reload() {
         //Reloading classes
         configManager.reload();
+        messageManager.reload();
         guiManager.reload();
 
         if (databaseManager != null) {
@@ -130,6 +134,9 @@ public final class KaliMedals extends JavaPlugin {
     }
     public ConfigManager getConfigManager() {
         return configManager;
+    }
+    public MessageManager getMessageManager() {
+        return messageManager;
     }
     public PermissionManager getPermissionManager() {
         return permissionManager;
